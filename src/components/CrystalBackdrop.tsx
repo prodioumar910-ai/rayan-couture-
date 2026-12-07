@@ -8,31 +8,31 @@ export const CrystalBackdrop: React.FC = () => {
     >
       {/* Radiant multi-stop luminous gradients */}
       <div
-        className="absolute -top-40 -left-32 w-[620px] h-[620px] rounded-full opacity-55 blur-3xl"
+        className="absolute -top-40 -left-32 w-[620px] h-[620px] rounded-full opacity-60"
         style={{
           background:
-            'radial-gradient(circle, rgba(232,215,194,0.85) 0%, rgba(168,117,79,0.18) 52%, rgba(250,247,242,0) 75%)',
+            'radial-gradient(circle, rgba(232,215,194,0.8) 0%, rgba(168,117,79,0.16) 52%, rgba(250,247,242,0) 75%)',
         }}
       />
       <div
-        className="absolute top-[18%] -right-40 w-[640px] h-[640px] rounded-full opacity-45 blur-3xl"
+        className="absolute top-[18%] -right-40 w-[640px] h-[640px] rounded-full opacity-50"
         style={{
           background:
-            'radial-gradient(circle, rgba(36,59,96,0.16) 0%, rgba(16,29,53,0.06) 55%, rgba(250,247,242,0) 75%)',
+            'radial-gradient(circle, rgba(36,59,96,0.14) 0%, rgba(16,29,53,0.05) 55%, rgba(250,247,242,0) 75%)',
         }}
       />
       <div
-        className="absolute top-[52%] -left-24 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl"
+        className="absolute top-[52%] -left-24 w-[520px] h-[520px] rounded-full opacity-45"
         style={{
           background:
-            'radial-gradient(circle, rgba(216,62,92,0.11) 0%, rgba(232,215,194,0.35) 50%, rgba(250,247,242,0) 75%)',
+            'radial-gradient(circle, rgba(216,62,92,0.1) 0%, rgba(232,215,194,0.3) 50%, rgba(250,247,242,0) 75%)',
         }}
       />
       <div
-        className="absolute -bottom-32 right-[12%] w-[560px] h-[560px] rounded-full opacity-50 blur-3xl"
+        className="absolute -bottom-32 right-[12%] w-[560px] h-[560px] rounded-full opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(232,215,194,0.75) 0%, rgba(36,59,96,0.1) 55%, rgba(250,247,242,0) 75%)',
+            'radial-gradient(circle, rgba(232,215,194,0.7) 0%, rgba(36,59,96,0.08) 55%, rgba(250,247,242,0) 75%)',
         }}
       />
 

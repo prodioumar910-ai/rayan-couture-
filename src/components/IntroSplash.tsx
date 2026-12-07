@@ -25,16 +25,20 @@ export const IntroSplash: React.FC = () => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#FAF7F2]"
+          className="fixed inset-0 z-[100] flex touch-none items-center justify-center overflow-hidden bg-[#FAF7F2]"
           aria-label={`Chargement de ${ATELIER_CONFIG.brandFullName}`}
         >
           {/* Radiant Pearl & Champagne Ambient Glow */}
           <motion.div
-            initial={{ opacity: 0.3, scale: 0.8 }}
-            animate={{ opacity: [0.3, 0.75, 0.55], scale: [0.8, 1.15, 1.25] }}
+            initial={{ opacity: 0.35, scale: 0.85 }}
+            animate={{ opacity: [0.35, 0.8, 0.6], scale: [0.85, 1.15, 1.25] }}
             transition={{ duration: 4.3, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
-            className="pointer-events-none absolute h-[420px] w-[420px] rounded-full bg-radial from-[#E8D7C2]/75 via-[#A8754F]/18 to-transparent blur-3xl will-change-transform"
+            className="pointer-events-none absolute h-[420px] w-[420px] rounded-full will-change-transform"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(232,215,194,0.75) 0%, rgba(168,117,79,0.18) 45%, rgba(250,247,242,0) 72%)',
+            }}
           />
 
           {/* Expanding Crystalline Halo Rings */}

@@ -19,7 +19,7 @@ export const Navbar: React.FC = () => {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-transparent">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-transparent shadow-none">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Logo & Transparent Wordmark */}
         <a
@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Navigation principale"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#101D35] drop-shadow-[0_1px_10px_rgba(255,255,255,0.85)]"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#101D35]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -65,7 +65,7 @@ export const Navbar: React.FC = () => {
             aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#A8754F]/35 bg-[#FAF7F2]/80 text-[#101D35] backdrop-blur-md md:hidden transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101D35]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-transparent bg-transparent text-[#101D35] md:hidden transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101D35]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

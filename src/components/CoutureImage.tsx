@@ -36,6 +36,7 @@ export const CoutureImage: React.FC<CoutureImageProps> = ({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

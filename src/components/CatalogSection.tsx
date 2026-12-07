@@ -91,7 +91,7 @@ const CategoryHorizontalRow: React.FC<CategoryRowProps> = ({
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 bottom-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#101D35]/75 text-[#FAF7F2] opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
+                  className="absolute right-3 bottom-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#101D35]/85 text-[#FAF7F2] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                 >
                   <Expand className="h-4 w-4" />
                 </span>
