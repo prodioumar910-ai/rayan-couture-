@@ -1,0 +1,6 @@
+{
+  "name": "RAYAN COUTURE VIP DESIGN",
+  "description": "Maison de couture et créations vestimentaires sur-mesure — Découvrez l'univers et le catalogue de Rayan Couture VIP Design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

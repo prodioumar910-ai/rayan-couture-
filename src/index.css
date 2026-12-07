@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-nuit: #101D35;
+  --color-royal: #243B60;
+  --color-bronze: #A8754F;
+  --color-champagne: #E8D7C2;
+  --color-rubis: #D83E5C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #101D35;
+    background-color: #FAF7F2;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes crystalFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes crystalFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes horizontalTitleGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.crystal-float-slow {
+  animation: crystalFloatSlow 12s ease-in-out infinite;
+}
+
+.crystal-float-reverse {
+  animation: crystalFloatReverse 15s ease-in-out infinite;
+}
+
+.animate-horizontal-titles {
+  animation: horizontalTitleGlide 24s linear infinite;
+}
+
+.animate-horizontal-titles:hover {
+  animation-play-state: paused;
+}
+
+.glass-crystal {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(232, 215, 194, 0.28) 55%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 117, 79, 0.24);
+  box-shadow:
+    0 20px 50px -20px rgba(16, 29, 53, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-crystal-subtle {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(232, 215, 194, 0.2) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(36, 59, 96, 0.12);
+  box-shadow:
+    0 12px 32px -16px rgba(16, 29, 53, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-float-slow,
+  .crystal-float-reverse,
+  .animate-horizontal-titles {
+    animation: none;
+  }
+}
