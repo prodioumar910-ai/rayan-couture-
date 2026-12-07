@@ -8,7 +8,7 @@ export const IntroSplash: React.FC = () => {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const durationMs = prefersReducedMotion ? 500 : 4400;
+    const durationMs = prefersReducedMotion ? 450 : 3000;
 
     const timer = window.setTimeout(() => {
       setVisible(false);
@@ -24,7 +24,7 @@ export const IntroSplash: React.FC = () => {
           key="intro-splash"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[100] flex touch-none items-center justify-center overflow-hidden bg-[#FAF7F2]"
           aria-label={`Chargement de ${ATELIER_CONFIG.brandFullName}`}
         >
@@ -32,7 +32,7 @@ export const IntroSplash: React.FC = () => {
           <motion.div
             initial={{ opacity: 0.35, scale: 0.85 }}
             animate={{ opacity: [0.35, 0.8, 0.6], scale: [0.85, 1.15, 1.25] }}
-            transition={{ duration: 4.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 2.9, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
             className="pointer-events-none absolute h-[420px] w-[420px] rounded-full will-change-transform"
             style={{
@@ -41,25 +41,25 @@ export const IntroSplash: React.FC = () => {
             }}
           />
 
-          {/* Expanding Crystalline Halo Rings */}
+          {/* Expanding Crystalline Halo Ring */}
           <motion.div
             initial={{ opacity: 0, scale: 0.55 }}
             animate={{ opacity: [0, 0.55, 0], scale: [0.55, 1.35, 1.65] }}
-            transition={{ duration: 4.2, ease: 'easeOut' }}
+            transition={{ duration: 2.9, ease: 'easeOut' }}
             aria-hidden="true"
             className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#A8754F]/45 will-change-transform sm:h-80 sm:w-80"
           />
 
-          {/* Zooming Brand Logo Crest (4.4s smooth zoom) */}
+          {/* Zooming Brand Logo Crest (3s smooth zoom) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.52 }}
+            initial={{ opacity: 0, scale: 0.55 }}
             animate={{
               opacity: [0, 1, 1, 1],
-              scale: [0.52, 0.92, 1.06, 1.14],
+              scale: [0.55, 0.94, 1.06, 1.12],
             }}
             transition={{
-              duration: 4.3,
-              times: [0, 0.22, 0.75, 1],
+              duration: 2.9,
+              times: [0, 0.25, 0.78, 1],
               ease: [0.16, 1, 0.3, 1],
             }}
             className="relative flex flex-col items-center will-change-transform"

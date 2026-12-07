@@ -21,15 +21,13 @@ export const Navbar: React.FC = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-transparent shadow-none">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line Brand Logo & Transparent Wordmark */}
+        {/* Zone 1: Brand Logo Crest Only */}
         <a
           href="#accueil"
-          className="inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-[0.14em] whitespace-nowrap shrink-0 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#243B60]"
+          aria-label={ATELIER_CONFIG.brandFullName}
+          className="inline-flex items-center shrink-0 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#243B60]"
         >
-          <BrandLogo variant="crest" className="h-9 w-9 shrink-0" />
-          <span className="text-[#101D35]/40 transition-colors duration-200 hover:text-[#101D35]/70">
-            {ATELIER_CONFIG.brandName}
-          </span>
+          <BrandLogo variant="crest" className="h-10 w-10 shrink-0" />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
