@@ -14,6 +14,7 @@ import { LocationSection } from './components/LocationSection';
 import { Footer } from './components/Footer';
 import { SectionBridge } from './components/SectionBridge';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
+import { IntroSplash } from './components/IntroSplash';
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
@@ -47,6 +48,7 @@ export default function App() {
         </div>
       )}
 
+      <IntroSplash />
       <CrystalBackdrop />
       <Navbar />
 
