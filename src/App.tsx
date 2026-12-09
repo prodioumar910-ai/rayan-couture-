@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CrystalBackdrop } from './components/CrystalBackdrop';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -15,9 +15,13 @@ import { Footer } from './components/Footer';
 import { SectionBridge } from './components/SectionBridge';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { IntroSplash } from './components/IntroSplash';
+import { OtherModelsPage } from './components/OtherModelsPage';
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const [showOtherModels, setShowOtherModels] = useState(
+    () => window.location.hash === '#autre-model'
+  );
 
   useEffect(() => {
     const handleQuotaExceeded = () => {
@@ -27,6 +31,46 @@ export default function App() {
     return () => {
       window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
     };
+  }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const isOther = window.location.hash === '#autre-model';
+      setShowOtherModels(isOther);
+      if (isOther) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const openOtherModels = useCallback(() => {
+    if (window.location.hash !== '#autre-model') {
+      window.history.pushState(null, '', '#autre-model');
+    }
+    setShowOtherModels(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const navigateHomeSection = useCallback((href: string) => {
+    const targetId = href.startsWith('#') ? href.slice(1) : href;
+    setShowOtherModels(false);
+    if (window.location.hash === '#autre-model') {
+      window.history.pushState(null, '', href || '#accueil');
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (!targetId || targetId === 'accueil') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
   }, []);
 
   return (
@@ -50,18 +94,24 @@ export default function App() {
 
       <IntroSplash />
       <CrystalBackdrop />
-      <Navbar />
+      <Navbar onNavigateSection={navigateHomeSection} />
 
       <main>
-        <HeroSection />
-        <SectionBridge />
-        <PresentationSection />
-        <SectionBridge />
-        <CatalogSection />
-        <SectionBridge />
-        <FaqSection />
-        <SectionBridge />
-        <LocationSection />
+        {showOtherModels ? (
+          <OtherModelsPage onBackHome={() => navigateHomeSection('#creations')} />
+        ) : (
+          <>
+            <HeroSection />
+            <SectionBridge />
+            <PresentationSection />
+            <SectionBridge />
+            <CatalogSection onOpenOtherModels={openOtherModels} />
+            <SectionBridge />
+            <FaqSection />
+            <SectionBridge />
+            <LocationSection />
+          </>
+        )}
       </main>
 
       <Footer />

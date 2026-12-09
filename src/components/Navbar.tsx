@@ -11,12 +11,24 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onNavigateSection?: (href: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onNavigateSection }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const whatsappHref = buildWhatsAppUrl(
     'Bonjour Rayan Couture VIP Design, je souhaite obtenir des informations sur vos créations.'
   );
+
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (onNavigateSection) {
+      event.preventDefault();
+      onNavigateSection(href);
+    }
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-transparent shadow-none">
@@ -24,6 +36,7 @@ export const Navbar: React.FC = () => {
         {/* Zone 1: Brand Logo Crest Only */}
         <a
           href="#accueil"
+          onClick={(e) => handleNavClick(e, '#accueil')}
           aria-label={ATELIER_CONFIG.brandFullName}
           className="inline-flex items-center shrink-0 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#243B60]"
         >
@@ -39,6 +52,7 @@ export const Navbar: React.FC = () => {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#243B60] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#A8754F] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#243B60]"
             >
               {link.label}
@@ -81,7 +95,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#101D35] transition-colors hover:bg-[#E8D7C2]/35"
               >
                 {link.label}

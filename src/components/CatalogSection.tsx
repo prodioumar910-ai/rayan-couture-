@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Expand, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Expand, MessageCircle, X } from 'lucide-react';
 import {
   CREATIONS_CATALOG,
   type CreationItem,
@@ -110,7 +110,11 @@ const CategoryHorizontalRow: React.FC<CategoryRowProps> = ({
   );
 };
 
-export const CatalogSection: React.FC = () => {
+interface CatalogSectionProps {
+  onOpenOtherModels: () => void;
+}
+
+export const CatalogSection: React.FC<CatalogSectionProps> = ({ onOpenOtherModels }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const groupedRows = useMemo(() => {
@@ -205,12 +209,52 @@ export const CatalogSection: React.FC = () => {
         {/* Different horizontal rows organized by category */}
         <div className="mt-10 space-y-12">
           {groupedRows.map((group) => (
-            <CategoryHorizontalRow
-              key={group.category}
-              category={group.category}
-              items={group.items}
-              onSelectCreation={handleSelectCreation}
-            />
+            <React.Fragment key={group.category}>
+              <CategoryHorizontalRow
+                category={group.category}
+                items={group.items}
+                onSelectCreation={handleSelectCreation}
+              />
+
+              {group.category === 'Collection Contemporaine Urbaine' && (
+                <div className="flex justify-center pt-4">
+                  <div className="relative inline-flex items-center justify-center">
+                    {/* Expanding Bronze & Crimson Glow Halo */}
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ scale: [1, 1.16, 1.24], opacity: [0.55, 0.22, 0] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+                      className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#A8754F]/75"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={onOpenOtherModels}
+                      className="btn-autre-model-vibrate group relative inline-flex min-h-[54px] items-center gap-3.5 overflow-hidden rounded-2xl border border-[#A8754F]/85 bg-gradient-to-r from-[#101D35] via-[#243B60] to-[#101D35] px-9 py-3.5 text-base font-semibold tracking-[0.06em] text-[#FAF7F2] shadow-[0_16px_38px_-10px_rgba(16,29,53,0.55),0_0_24px_-4px_rgba(168,117,79,0.4)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#101D35] will-change-transform"
+                    >
+                      {/* Light Sweep Shimmer */}
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ x: ['-140%', '240%'] }}
+                        transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 1.4, ease: 'easeInOut' }}
+                        className="pointer-events-none absolute inset-y-0 left-0 w-20 -skew-x-12 bg-gradient-to-r from-transparent via-[#E8D7C2]/35 to-transparent"
+                      />
+
+                      <span className="relative h-2 w-2 rounded-full bg-[#D83E5C] shadow-[0_0_10px_rgba(216,62,92,0.95)]" aria-hidden="true" />
+                      <span className="relative">Autre Model</span>
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ x: [0, 4, 0] }}
+                        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                        className="relative inline-flex"
+                      >
+                        <ArrowRight className="h-4 w-4 text-[#E8D7C2]" />
+                      </motion.span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
           ))}
         </div>
       </div>

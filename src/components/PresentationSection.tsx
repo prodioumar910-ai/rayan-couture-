@@ -2,148 +2,131 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { CoutureImage } from './CoutureImage';
 
-const SAVOIR_FAIRE_TITLES = [
-  'Coupe sur-mesure',
-  'Broderie d’art',
-  'Étoffes d’exception',
-  'Finitions main',
-  'Créations d’apparat',
-  'Savoir-faire d’atelier',
+interface ClientShowcaseItem {
+  src: string;
+  alt: string;
+  fallbackTitle: string;
+}
+
+const SATISFIED_CLIENTS: ClientShowcaseItem[] = [
+  {
+    src: '/assets/aistudio/07209e00-39c1-4303-bfd2-67d9c1d904be_b26d5971.jpeg',
+    alt: 'Client satisfait à l’atelier Rayan Couture en ensemble beige à empiècement noir',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/d7a9cb77-ca7d-444f-8134-81d80ac510a3_55eb8e1f.jpeg',
+    alt: 'Client satisfait à l’atelier en grand boubou gris perle brodé noir',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/1aa2354b-df56-46d6-aa2a-6d5215b0c216_f88bbe13.jpeg',
+    alt: 'Client satisfait en ensemble bicolore sable et camel à découpes courbes',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/341ded91-69c9-40e3-99b9-cf299785cdf9_b28e5a33.jpeg',
+    alt: 'Client satisfait en ensemble doré à rayures texturées et col brodé',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/15d3098e-ecbc-430a-83ac-648268c5fc97_4c75b551.jpeg',
+    alt: 'Client satisfait en tunique longue beige à ganse marron',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/1a30a978-bb73-4c90-8d3d-d972ea3d846a_f93f3ae0.jpeg',
+    alt: 'Client satisfait donnant son approbation à l’atelier en ensemble bicolore sable et camel',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/74634627-965c-46b8-ab01-3481c74c7b06_7f63c8c6.jpeg',
+    alt: 'Client satisfait en tunique longue bleu glacier à cordon blanc',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/f626c9e1-a568-416a-91cb-b81e3c33b99e_bf7cf30d.jpeg',
+    alt: 'Client satisfait en ensemble beige à empiècement bleu nuit et poche graphique',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/4b0b78a6-0840-45b0-92a8-94a2b44cda90_b79ae93a.jpeg',
+    alt: 'Client satisfait devant le logo Rayan Couture en ensemble olive et crème',
+    fallbackTitle: 'Client Rayan Couture',
+  },
+  {
+    src: '/assets/aistudio/7bcfbd9a-4190-47f3-96be-65c9e7584de2_b60bfa9a.jpeg',
+    alt: 'Client satisfait à l’atelier en ensemble gris anthracite à encolure brodée',
+    fallbackTitle: 'Client Rayan Couture',
+  },
 ];
 
 export const PresentationSection: React.FC = () => {
+  const trackItems = [...SATISFIED_CLIENTS, ...SATISFIED_CLIENTS];
+
   return (
     <section
       id="presentation"
       className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div>
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <h2
+          className="font-sans text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-[#101D35]"
+          style={{ textWrap: 'balance' }}
         >
-          <h2
-            className="font-serif text-[clamp(2rem,4vw,3.1rem)] font-semibold tracking-[0.04em] text-[#101D35]"
-            style={{ textWrap: 'balance' }}
-          >
-            L’UNIVERS RAYAN COUTURE
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 h-[2px] w-28 origin-left bg-gradient-to-r from-[#A8754F] via-[#D83E5C]/70 to-transparent"
-          />
-        </motion.div>
+          Ils sont satisfaits de nos créations
+        </h2>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-3 h-[2px] w-28 origin-left bg-gradient-to-r from-[#A8754F] via-[#D83E5C]/70 to-transparent"
+        />
+      </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="grid grid-cols-12 gap-4 sm:gap-5 lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 36, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-crystal-subtle col-span-12 overflow-hidden rounded-2xl p-2.5"
-            >
-              <div
-                className="relative aspect-[5/4] w-full overflow-hidden rounded-xl"
-                style={{
-                  background:
-                    'radial-gradient(circle at center, #2A3F2B 0%, #19281B 65%, #111B13 100%)',
-                }}
-              >
-                <CoutureImage
-                  src="/assets/aistudio/8F9B6F27-A363-46EC-A443-B0DFFDD5E011_47055ffd.png"
-                  alt="Trio prestige Rayan Couture : tuniques brodées crème, ivoire et blanc en studio"
-                  fallbackTitle="Collection Trio Prestige"
-                  className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
-                />
-              </div>
-            </motion.div>
+      {/* Auto-Scrolling Horizontal Showcase of All 10 Satisfied Clients */}
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mt-10 overflow-hidden"
+      >
+        {/* Subtle Pearl Edge Fades */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#FAF7F2] to-transparent sm:w-14"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#FAF7F2] to-transparent sm:w-14"
+        />
 
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-crystal-subtle col-span-7 overflow-hidden rounded-2xl p-2.5"
+        <div className="animate-horizontal-clients flex w-max gap-5 py-2 will-change-transform">
+          {trackItems.map((item, idx) => (
+            <div
+              key={`${item.src}-${idx}`}
+              className="glass-crystal-subtle w-[64vw] max-w-[260px] shrink-0 overflow-hidden rounded-2xl p-2 sm:w-[250px] lg:w-[270px]"
             >
-              <div className="aspect-[2/3] w-full overflow-hidden rounded-xl bg-[#14171C]">
+              <div className="aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#16181D]">
                 <CoutureImage
-                  src="/assets/aistudio/3A3AE4D6-7462-4AA7-A1DB-72B8C747352F_bd4f9b9e.png"
-                  alt="Duo élégance Rayan Couture : ensemble crème brodé et grand boubou bleu royal devant miroir d’atelier"
-                  fallbackTitle="Duo Crème & Bleu Royal"
+                  src={item.src}
+                  alt={item.alt}
+                  fallbackTitle={item.fallbackTitle}
+                  loading="eager"
                   className="h-full w-full object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
                 />
               </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-crystal-subtle col-span-5 self-end overflow-hidden rounded-2xl p-2.5"
-            >
-              <div className="aspect-[2/3] w-full overflow-hidden rounded-xl bg-[#14171C]">
-                <CoutureImage
-                  src="/assets/aistudio/AB5BE9FE-8F48-4BE2-92FA-6A0E12AF29DA_3b8bf6a5.png"
-                  alt="Duo d’apparat Rayan Couture : grand boubou bleu ciel brodé corail-or et boubou ivoire à arabesques dorées"
-                  fallbackTitle="Duo Azur & Blanc Or"
-                  className="h-full w-full object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
-                />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* No subtitles below — only clean horizontally animated small titles */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center overflow-hidden lg:col-span-5"
-          >
-            <div className="relative overflow-hidden border-y border-[#A8754F]/25 py-5">
-              <div className="animate-horizontal-titles flex w-max items-center gap-8 whitespace-nowrap">
-                {[...SAVOIR_FAIRE_TITLES, ...SAVOIR_FAIRE_TITLES].map((title, idx) => (
-                  <div key={`${title}-${idx}`} className="inline-flex items-center gap-8">
-                    <span className="font-serif text-xl font-semibold tracking-wide text-[#101D35] sm:text-2xl">
-                      {title}
-                    </span>
-                    <span className="text-sm text-[#A8754F]" aria-hidden="true">
-                      ·
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
-
-            <div className="relative mt-4 overflow-hidden border-b border-[#A8754F]/20 pb-5">
-              <div
-                className="animate-horizontal-titles flex w-max items-center gap-8 whitespace-nowrap"
-                style={{ animationDirection: 'reverse', animationDuration: '28s' }}
-              >
-                {[...SAVOIR_FAIRE_TITLES.slice().reverse(), ...SAVOIR_FAIRE_TITLES.slice().reverse()].map(
-                  (title, idx) => (
-                    <div key={`rev-${title}-${idx}`} className="inline-flex items-center gap-8">
-                      <span className="font-serif text-lg font-medium tracking-wide text-[#243B60] sm:text-xl">
-                        {title}
-                      </span>
-                      <span className="text-sm text-[#D83E5C]" aria-hidden="true">
-                        ·
-                      </span>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </motion.div>
+          ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

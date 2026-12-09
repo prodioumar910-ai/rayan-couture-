@@ -65,6 +65,71 @@
   animation-play-state: paused;
 }
 
+@keyframes horizontalGlideRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: horizontalTitleGlide 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: horizontalGlideRight 38s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@keyframes vibrateAttention {
+  0%, 58%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  62% {
+    transform: translate3d(-3px, 0, 0) rotate(-1.6deg) scale(1.03);
+  }
+  66% {
+    transform: translate3d(3px, 0, 0) rotate(1.6deg) scale(1.03);
+  }
+  70% {
+    transform: translate3d(-2.5px, 0, 0) rotate(-1.2deg) scale(1.025);
+  }
+  74% {
+    transform: translate3d(2.5px, 0, 0) rotate(1.2deg) scale(1.025);
+  }
+  78% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-0.6deg) scale(1.015);
+  }
+  82% {
+    transform: translate3d(1.5px, 0, 0) rotate(0.6deg) scale(1.015);
+  }
+  86% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.btn-autre-model-vibrate {
+  animation: vibrateAttention 2.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.btn-autre-model-vibrate:hover {
+  animation-play-state: paused;
+}
+
+.animate-horizontal-clients {
+  animation: horizontalTitleGlide 46s linear infinite;
+}
+
+.animate-horizontal-clients:hover {
+  animation-play-state: paused;
+}
+
 .glass-crystal {
   background: linear-gradient(
     135deg,
@@ -122,7 +187,11 @@
 @media (prefers-reduced-motion: reduce) {
   .crystal-float-slow,
   .crystal-float-reverse,
-  .animate-horizontal-titles {
+  .animate-horizontal-titles,
+  .animate-horizontal-clients,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .btn-autre-model-vibrate {
     animation: none;
   }
 }
