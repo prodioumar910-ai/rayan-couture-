@@ -8,27 +8,27 @@ interface HeroSlide {
   alt: string;
 }
 
-// Toutes les 5 créations de la section Collection Contemporaine Urbaine
+// Les 5 créations phares affichées en plein écran dans le carrousel d'accueil
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: '/assets/aistudio/B23B707C-1840-4461-9149-33642D6CB23E_33314b8d.png',
-    alt: 'Collection Contemporaine Urbaine : ensemble noir manches trois-quarts avec empiècements jacquard gris anthracite',
+    src: '/assets/aistudio/step_279_media_3_b28e5a33.jpg',
+    alt: 'Ensemble deux pièces rayé ocre et ambre avec patte de boutonnage à motif géométrique noir au showroom Rayan Couture',
   },
   {
-    src: '/assets/aistudio/684DFE50-1816-43E3-870D-8A0FB96E30CD_e180dd06.png',
-    alt: 'Collection Contemporaine Urbaine : ensemble gris chiné avec motif géométrique noir et fermoir central',
+    src: '/assets/aistudio/step_279_media_9_b60bfa9a.jpg',
+    alt: 'Tenue gris anthracite manches trois-quarts ornée d’un liseré graphique noir et blanc au col et aux poignets',
   },
   {
-    src: '/assets/aistudio/91BB8770-33ED-4387-9245-380BC1432304_2bc401c8.png',
-    alt: 'Collection Contemporaine Urbaine : chemise manches courtes motif graphique noir et blanc avec empiècement épaule noir',
+    src: '/assets/aistudio/step_279_media_4_4c75b551.jpg',
+    alt: 'Longue tunique beige sable coupe droite rehaussée d’un passepoil brun contrastant',
   },
   {
-    src: '/assets/aistudio/4AD7AE05-91D7-48B0-8FD6-7DC2443F061A_e305ea5c.png',
-    alt: 'Collection Contemporaine Urbaine : tunique longue noire fluide avec courbe perlée argentée sur la poitrine',
+    src: '/assets/aistudio/step_300_media_0_dda3bc6f.jpg',
+    alt: 'Ensemble noir manches longues sublimé par une broderie dorée ornementale sur le plastron et les poignets',
   },
   {
-    src: '/assets/aistudio/9F5FE847-B28E-4DD8-B603-0E53D9025185_da353bd6.png',
-    alt: 'Collection Contemporaine Urbaine : ensemble vert menthe pastel manches courtes avec patte et poche texturée',
+    src: '/assets/aistudio/step_300_media_1_8b8f7ca3.jpg',
+    alt: 'Grand boubou gris perle structuré avec médaillons brodés noirs et pantalon assorti',
   },
 ];
 
