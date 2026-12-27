@@ -89,9 +89,12 @@ export const HeroSection: React.FC = () => {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      aria-label="RAYAN COUTURE VIP DESIGN – Couture sur-mesure à Bamako"
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-end overflow-hidden bg-[#E3E5EA]"
     >
-      <h1 className="sr-only">RAYAN COUTURE VIP DESIGN</h1>
+      <h1 className="sr-only">
+        RAYAN COUTURE VIP DESIGN – Maison de Couture Sur-Mesure, Grands Boubous et Tenues Homme à Bamako
+      </h1>
 
       {/* Full-Screen 5-Image Carousel with Simple 2-Second Transition */}
       <motion.div

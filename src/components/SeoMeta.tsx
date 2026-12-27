@@ -33,8 +33,8 @@ export const SeoMeta: React.FC<SeoMetaProps> = ({ activeView }) => {
 
     const title =
       activeView === 'other-models'
-        ? `Autres Modèles – ${ATELIER_CONFIG.brandFullName}`
-        : 'RAYAN COUTURE VIP DESIGN – Couture sur-mesure à Bamako';
+        ? `Autres Modèles Sur-Mesure – ${ATELIER_CONFIG.brandFullName}`
+        : 'RAYAN COUTURE VIP DESIGN – Couture & Grands Boubous Bamako';
 
     const description =
       activeView === 'other-models'

@@ -37,7 +37,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateSection }) => {
         <a
           href="#accueil"
           onClick={(e) => handleNavClick(e, '#accueil')}
-          aria-label={ATELIER_CONFIG.brandFullName}
+          aria-label={`${ATELIER_CONFIG.brandFullName} – Accueil, couture sur-mesure à Bamako`}
+          title={`${ATELIER_CONFIG.brandFullName} – Couture sur-mesure & grands boubous à Bamako`}
           className="inline-flex items-center shrink-0 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#243B60]"
         >
           <BrandLogo variant="crest" className="h-10 w-10 shrink-0" />

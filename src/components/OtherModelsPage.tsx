@@ -86,6 +86,9 @@ export const OtherModelsPage: React.FC<OtherModelsPageProps> = ({ onBackHome }) 
               style={{ textWrap: 'balance' }}
             >
               AUTRE MODEL
+              <span className="sr-only">
+                {' '}– Galerie de tenues sur-mesure, ensembles et grands boubous par Rayan Couture VIP Design à Bamako
+              </span>
             </h1>
             <div className="mt-3 h-[2px] w-28 bg-gradient-to-r from-[#A8754F] via-[#D83E5C]/70 to-transparent" />
           </div>
