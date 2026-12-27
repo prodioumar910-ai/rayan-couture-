@@ -16,6 +16,7 @@ import { SectionBridge } from './components/SectionBridge';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { IntroSplash } from './components/IntroSplash';
 import { OtherModelsPage } from './components/OtherModelsPage';
+import { SeoMeta } from './components/SeoMeta';
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
@@ -92,6 +93,7 @@ export default function App() {
         </div>
       )}
 
+      <SeoMeta activeView={showOtherModels ? 'other-models' : 'home'} />
       <IntroSplash />
       <CrystalBackdrop />
       <Navbar onNavigateSection={navigateHomeSection} />
